@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fennimore: good flying weather for your drone, hour by hour, for iPhone</title>
+  <meta name="description" content="Whether it’s good flying weather for your drone: the wind at your height, the sky, the Kp, the satellites and the airspace, from a honeybee drone in a knitted scarf.">
+  <meta name="theme-color" content="#FFF9EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161C" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://fennimore.pikoulas.com/">
+  <meta property="og:title" content="Fennimore">
+  <meta property="og:description" content="Whether it’s good flying weather for your drone: the wind at your height, the sky, the Kp, the satellites and the airspace, from a honeybee drone in a knitted scarf.">
+  <meta property="og:image" content="https://fennimore.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Fennimore</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <h1>Good flying weather for your drone, hour by hour</h1>
+        <p class="lede">Fennimore tells you whether it’s good flying weather for your drone, hour by hour ten days ahead: the wind and gusts at the height you fly, rain, cloud, visibility, temperature, the Kp index, the satellites in view and the daylight, each held to your drone’s own limits.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone. Today’s and tomorrow’s flying weather, the wind at your height and the airspace where you stand are free.</p>
+        </div>
+      </div>
+
+      <figure class="field">
+        <img class="bee" src="/media/fennimore-flying.webp" alt="Fennimore, a round honeybee in a blue knitted scarf, flying" width="480" height="369">
+        <div class="card" role="img" aria-label="An example day, not a forecast: the wind at 200 feet hour by hour from 6:00 to 18:00, against the drone's limits; good flying weather from 9:00 to 16:00, with the wind up to 11 mph, too windy to fly from 17:00">
+          <p class="head"><span>Wind at 200 ft</span><span class="best">Best 9:00–16:00</span></p>
+          <svg viewBox="0 0 320 120" aria-hidden="true">
+            <line class="limit" x1="0" y1="61" x2="320" y2="61"/>
+            <line class="limit" x1="0" y1="33.5" x2="320" y2="33.5"/>
+            <g class="bars">
+              <rect class="care" x="3.6" y="42.7" width="17.4" height="73.3" rx="3" style="--i:0"/>
+              <rect class="care" x="28.2" y="47.2" width="17.4" height="68.8" rx="3" style="--i:1"/>
+              <rect class="care" x="52.8" y="56.4" width="17.4" height="59.6" rx="3" style="--i:2"/>
+              <rect class="good" x="77.4" y="65.6" width="17.4" height="50.4" rx="3" style="--i:3"/>
+              <rect class="good" x="102.1" y="74.8" width="17.4" height="41.2" rx="3" style="--i:4"/>
+              <rect class="good" x="126.7" y="79.3" width="17.4" height="36.7" rx="3" style="--i:5"/>
+              <rect class="good" x="151.3" y="79.3" width="17.4" height="36.7" rx="3" style="--i:6"/>
+              <rect class="good" x="175.9" y="74.8" width="17.4" height="41.2" rx="3" style="--i:7"/>
+              <rect class="good" x="200.5" y="70.2" width="17.4" height="45.8" rx="3" style="--i:8"/>
+              <rect class="good" x="225.1" y="65.6" width="17.4" height="50.4" rx="3" style="--i:9"/>
+              <rect class="care" x="249.8" y="51.8" width="17.4" height="64.2" rx="3" style="--i:10"/>
+              <rect class="no" x="274.4" y="28.9" width="17.4" height="87.1" rx="3" style="--i:11"/>
+              <rect class="no" x="299" y="19.8" width="17.4" height="96.2" rx="3" style="--i:12"/>
+            </g>
+          </svg>
+          <p class="hours" aria-hidden="true"><span>6:00</span><span>12:00</span><span>18:00</span></p>
+          <p class="verdict">Good flying weather from 9:00 to 16:00 <small>Wind up to 11 mph at 200 ft</small></p>
+          <p class="key" aria-hidden="true"><span class="good">Good flying weather</span><span class="care">Fly with care</span><span class="no">Not a good time</span></p>
+          <p class="example">An example, not a forecast.</p>
+        </div>
+      </figure>
+    </section>
+    <script>
+      // The bars rise once half the card is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+        }, { threshold: 0.5 }).observe(hero.querySelector('.card'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">Before you leave the hive</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="Now: Fennimore’s word on the hour, the verdict with the wind and gusts at 200 feet, and this hour’s rain, thunder, temperature, visibility, cloud base, Kp, satellites in view and daylight, each marked against the drone’s limits" width="600" height="1304" loading="lazy">
+          <h3>Good flying weather, now</h3>
+          <p>The wind and gusts at your drone’s height, rain, thunder, cloud base, visibility, temperature, the Kp, the satellites in view and the daylight, each held to your drone’s limits.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="Ten days: each day’s hours in the verdict’s colours, its temperatures, its best window to fly and its strongest wind" width="600" height="1304" loading="lazy">
+          <h3>The best windows, ten days ahead</h3>
+          <p>Each day hour by hour, with its best window to fly, for the week’s plans.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="Airspace: a map of the drone zones around the place in their colours, what they cover, and the zones where you are and close by" width="600" height="1304" loading="lazy">
+          <h3>The airspace where you stand</h3>
+          <p>From the aviation authorities’ own open data where they publish it, and a plain word where we don’t have it.</p>
+        </li>
+        <li>
+          <img src="/media/shot-04.webp" alt="A day: the wind at 200 feet hour by hour as bars in the verdict’s colours, its best window, and each hour’s wind, gusts and Kp" width="600" height="1304" loading="lazy">
+          <h3>The wind at the height you fly</h3>
+          <p>Hour by hour, the wind and gusts at your drone’s height, from Apple Weather and NOAA’s GFS model.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>Whether it’s flying weather today, and the airspace, are never behind a paywall.</p>
+          <ul>
+            <li>Good flying weather or not, hour by hour, today and tomorrow</li>
+            <li>The wind at your height, the sky, the Kp, the satellites and the daylight</li>
+            <li>The airspace where you stand</li>
+            <li>One place and one drone, and a morning word on the day’s best hours</li>
+            <li>The guide to what Fennimore looks at</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Fennimore Pro</h3>
+          <p><span class="amount">$4.99</span> a month, <span class="amount">$29.99</span> a year with a 7-day free trial, or <span class="amount">$59.99</span> once. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>Ten days ahead,</b> hour by hour.</li>
+            <li><b>The best windows to fly,</b> and a word before each.</li>
+            <li><b>The wind at every height</b> you fly.</li>
+            <li><b>The Kp and the satellites</b> days ahead.</li>
+            <li><b>More drones and places,</b> your own limits.</li>
+            <li><b>Widgets</b> on the Home and Lock Screens.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>A planning aid, not a permission to fly</h2>
+        <p>Fennimore forecasts the weather for flying and shows drone zones from official sources where they publish them openly. He is a planning aid: not an authorisation to fly, and not official aeronautical information. Forecasts can be wrong, and the wind at height is estimated from a weather model. Zones can be incomplete or out of date, and restrictions can start at short notice. Before every flight, check the official sources and the rules where you fly, keep your drone in sight and within its maker’s limits. Each flight is your responsibility.</p>
+      </div>
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your drones, their limits and your places are on your iPhone and nowhere else. For the forecast, the map and the airspace, Fennimore sends the place to Apple, NOAA and the aviation authority, and nothing else. <a href="/privacy/">The privacy policy</a> says what is kept and where.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Fennimore is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits. Weather from Apple Weather; the wind at height from NOAA’s GFS; the Kp index from NOAA’s Space Weather Prediction Center; satellite orbits from CelesTrak; drone zones from the FAA, the National Park Service, dipul (DFS, CC BY-ND 4.0), the DGAC and IGN, FOCA and GSI; airports from OurAirports. Fennimore’s pictures were made with AI image generation.</p>
+    <p>Apple, iPhone, Apple Weather and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>
